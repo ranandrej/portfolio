@@ -1,0 +1,1525 @@
+<!doctype html>
+<html lang="sr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrej Ranisavljević | Software Engineer</title>
+  <meta name="description" content="Portfolio sajt Andreja Ranisavljevića - Software Engineer." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ── THEME TOKENS ── */
+    :root {
+      --bg:          #0a0c14;
+      --bg2:         #111420;
+      --panel:       #161926;
+      --line:        #1e2338;
+      --line2:       #252c42;
+      --text:        #d7e0ff;
+      --dim:         #6b78a0;
+      --snow:        #7f97c2;
+      --accent:      #4f8ef7;
+      --accent2:     #22d3ee;
+      --accent-glow: rgba(79,142,247,.22);
+      --white-tint:  rgba(255,255,255,.04);
+      --shadow:      0 0 0 1px rgba(79,142,247,.25), 0 8px 40px rgba(0,0,0,.6);
+    }
+    [data-theme="light"] {
+      --bg:          #f0f2f8;
+      --bg2:         #e6e9f4;
+      --panel:       #ffffff;
+      --line:        #d0d6e8;
+      --line2:       #c0c8df;
+      --text:        #1a1f36;
+      --dim:         #6b78a0;
+      --snow:        #3f475e;
+      --accent:      #2563eb;
+      --accent2:     #0891b2;
+      --accent-glow: rgba(37,99,235,.15);
+      --white-tint:  rgba(0,0,0,.03);
+      --shadow:      0 0 0 1px rgba(37,99,235,.15), 0 8px 40px rgba(0,0,0,.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      transition: background-color .4s ease, color .3s ease;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .025;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 90%);
+      opacity: .35;
+      transition: opacity .4s ease;
+    }
+    [data-theme="light"] .bg-grid { opacity: .5; }
+
+    .aurora {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      overflow: hidden;
+    }
+    .aurora-blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .aurora-blob:nth-child(1) {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(79,142,247,.18) 0%, transparent 70%);
+      top: -10%; left: -5%;
+      animation-delay: 0s;
+    }
+    .aurora-blob:nth-child(2) {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(34,211,238,.12) 0%, transparent 70%);
+      top: 40%; right: -8%;
+      animation-delay: -6s;
+    }
+    .aurora-blob:nth-child(3) {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(139,92,246,.1) 0%, transparent 70%);
+      bottom: 0; left: 30%;
+      animation-delay: -12s;
+    }
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.1); }
+    }
+    [data-theme="light"] .aurora-blob:nth-child(1) {
+      background: radial-gradient(circle, rgba(37,99,235,.1) 0%, transparent 70%);
+    }
+    [data-theme="light"] .aurora-blob:nth-child(2) {
+      background: radial-gradient(circle, rgba(8,145,178,.08) 0%, transparent 70%);
+    }
+
+    #glowCursor {
+      position: fixed; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%);
+      pointer-events: none; z-index: 1;
+      transform: translate(-50%, -50%);
+      transition: opacity .3s ease;
+    }
+
+    .glass {
+      backdrop-filter: blur(16px) saturate(1.4);
+      background: rgba(22,25,38,.8);
+      transition: background .4s ease;
+    }
+    [data-theme="light"] .glass {
+      background: rgba(255,255,255,.85);
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      transition: background .4s ease, border-color .3s ease, transform .2s ease, box-shadow .3s ease;
+    }
+    .card:hover {
+      border-color: var(--line2);
+      box-shadow: 0 4px 32px rgba(0,0,0,.15);
+    }
+
+    .font-display { font-family: 'Syne', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    .theme-btn {
+      position: relative;
+      width: 52px; height: 28px;
+      background: var(--line2);
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: background .3s ease;
+      flex-shrink: 0;
+    }
+    .theme-btn::after {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px; border-radius: 50%;
+      top: 3px; left: 3px;
+      background: var(--accent);
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1), background .3s ease;
+      box-shadow: 0 2px 8px var(--accent-glow);
+    }
+    [data-theme="light"] .theme-btn::after {
+      transform: translateX(24px);
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      border-bottom: 1px solid var(--line);
+      transition: border-color .4s ease;
+    }
+    nav a {
+      color: var(--dim);
+      font-size: .875rem;
+      text-decoration: none;
+      transition: color .2s ease;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+    nav a:hover { color: var(--text); }
+    nav a:hover::after { transform: scaleX(1); }
+
+    .editor-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      transition: background .4s ease, border-color .4s ease;
+      border-radius: 1.25rem 1.25rem 0 0;
+    }
+    .line-num::before {
+      content: attr(data-line);
+      color: var(--dim);
+      width: 2.5rem; display: inline-block;
+      user-select: none;
+      opacity: .5;
+      transition: opacity .2s;
+    }
+    .code-line { transition: background .15s ease; border-radius: 4px; }
+    .code-line:hover { background: var(--white-tint); }
+    .code-line:hover .line-num::before { opacity: 1; }
+
+    .caret::after {
+      content: '▌';
+      animation: blink .9s steps(1) infinite;
+      color: var(--accent);
+      margin-left: 2px;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    .reveal.visible {
+      animation: revealUp .7s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes revealUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: var(--accent);
+      letter-spacing: .1em;
+      margin-bottom: .75rem;
+    }
+    .section-label::before {
+      content: '//';
+      opacity: .5;
+    }
+    h2.section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: .6rem;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track.rev { animation-direction: reverse; animation-duration: 34s; margin-top: .5rem; }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .skill-chip {
+      white-space: nowrap;
+      border: 1px solid var(--line2);
+      background: var(--panel);
+      border-radius: .75rem;
+      padding: .5rem .9rem;
+      font-size: .82rem;
+      display: inline-flex; align-items: center; gap: .45rem;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+      cursor: default;
+    }
+    .skill-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .timeline-line {
+      position: absolute; left: 9px; top: 16px; bottom: 16px;
+      width: 3px; border-radius: 99px;
+      background: var(--line2);
+      overflow: hidden;
+    }
+    .timeline-fill {
+      width: 100%; height: 0%;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent2) 100%);
+      border-radius: 99px;
+      transition: height .1s linear;
+    }
+    .timeline-dot {
+      position: absolute; left: 11px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--line2);
+      background: var(--bg);
+      transform: translateX(-50%);
+      transition: border-color .3s, background .3s, box-shadow .3s;
+    }
+    .timeline-dot.lit {
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: 0 0 0 5px var(--accent-glow);
+    }
+
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: border-color .3s ease, transform .2s ease, box-shadow .3s ease;
+    }
+    .project-card:hover {
+      border-color: var(--line2);
+      box-shadow: var(--shadow);
+    }
+    .project-img {
+      width: 100%; height: 100%;
+      min-height: 280px;
+      object-fit: cover; object-position: top;
+      transition: transform .6s cubic-bezier(.16,1,.3,1);
+    }
+    .project-card:hover .project-img { transform: scale(1.04); }
+    .project-badge {
+      font-size: .65rem; font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .1em;
+      border: 1px solid var(--line2);
+      border-radius: 999px;
+      padding: .2rem .6rem;
+      color: var(--dim);
+    }
+    .tag-pill {
+      border: 1px solid var(--line2);
+      border-radius: .5rem;
+      padding: .25rem .6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--dim);
+      transition: border-color .2s, color .2s;
+    }
+    .tag-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .form-field {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      padding: .85rem 1rem;
+      font-size: .875rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      width: 100%;
+      transition: border-color .2s, box-shadow .2s, background .4s, color .3s;
+    }
+    .form-field::placeholder { color: var(--dim); }
+    .form-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .875rem;
+      border-radius: .85rem;
+      padding: .75rem 1.5rem;
+      border: none; cursor: pointer;
+      transition: opacity .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .btn-primary:hover { opacity: .9; transform: translateY(-1px); box-shadow: 0 6px 24px var(--accent-glow); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--line2);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .875rem;
+      border-radius: .85rem;
+      padding: .7rem 1.3rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e;
+      animation: pulse-dot 2s ease infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse-dot {
+      0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,.4); }
+      50%      { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+    }
+
+    .store-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      border: 1px solid var(--line2); border-radius: .6rem;
+      padding: .35rem .55rem;
+      font-size: .68rem; font-weight: 500;
+      color: var(--text);
+      background: var(--panel);
+      transition: border-color .2s;
+    }
+    .store-badge:hover { border-color: var(--accent); }
+
+    /* ── MOBILE APP CARD ── */
+    .mobile-app-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .phone-mockup-col {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .phone-mockup-col img {
+      width: 110px;
+      height: auto;
+      max-height: 220px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,.5));
+      border-radius: .5rem;
+    }
+
+    .app-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    /* Feature bullet rows */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      margin: .25rem 0;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .82rem;
+      color: var(--dim);
+    }
+    .feature-item .fi-icon {
+      width: 18px; height: 18px;
+      border-radius: .3rem;
+      background: var(--white-tint);
+      border: 1px solid var(--line2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .55rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* App stat pills */
+    .app-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: .1rem;
+    }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: .3rem;
+      background: var(--white-tint);
+      border: 1px solid var(--line2);
+      border-radius: .5rem;
+      padding: .3rem .6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--text);
+    }
+    .stat-pill .sp-label { color: var(--dim); font-size: .65rem; }
+
+    .demo-reveal {
+      max-height: 0; opacity: 0; overflow: hidden;
+      transition: max-height .5s cubic-bezier(.16,1,.3,1), opacity .4s ease, margin-top .4s ease;
+      margin-top: 0;
+    }
+    .demo-reveal.open { max-height: 1800px; opacity: 1; margin-top: 1.25rem; }
+    .chevron { transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+    .chevron.open { transform: rotate(180deg); }
+
+    #loader {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg);
+    }
+    .loader-bar-bg {
+      height: 3px;
+      background: var(--line2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 99px;
+      transition: width .15s ease;
+    }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 2px; z-index: 100;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0%;
+      transition: width .1s linear;
+    }
+
+    .hero-number {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(5rem, 18vw, 14rem);
+      font-weight: 800;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--line2);
+      position: absolute;
+      right: -1rem; top: -2rem;
+      user-select: none;
+      pointer-events: none;
+      transition: -webkit-text-stroke-color .4s ease;
+    }
+
+    .meta-link { color: var(--accent); text-decoration: none; transition: opacity .2s; }
+    .meta-link:hover { opacity: .75; text-decoration: underline; }
+    .meta-key { color: #f97316; }
+    .meta-typed {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      display: flex;
+      flex-direction: column;
+      gap: .42rem;
+      min-height: 94px;
+    }
+    .meta-contact-icon {
+      display: inline-flex;
+      width: 14px;
+      justify-content: center;
+      margin-right: .35rem;
+      color: var(--dim);
+      font-size: .72rem;
+    }
+    #codeSnow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .code-flake {
+      position: absolute;
+      top: -12vh;
+      color: var(--snow);
+      opacity: .2;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      user-select: none;
+      animation-name: codeFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    @keyframes codeFall {
+      from { transform: translate3d(0, -12vh, 0); }
+      to { transform: translate3d(0, 118vh, 0); }
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    ::selection { background: rgba(79,142,247,.35); }
+    .text-accent { color: var(--accent); }
+    .text-dim { color: var(--dim); }
+    .border-themed { border-color: var(--line); }
+
+    @media (max-width: 768px) {
+      .hero-number { font-size: 6rem; right: -.5rem; top: 0; }
+      .mobile-app-layout { grid-template-columns: 1fr; }
+      .phone-mockup-col img { width: 90px; max-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div id="codeSnow" aria-hidden="true"></div>
+  <div class="aurora">
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+  </div>
+  <div id="glowCursor"></div>
+  <div class="scroll-progress" id="scrollProg"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div style="width:92%;max-width:480px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <span class="font-mono" style="font-size:.75rem;color:var(--dim)">andrej.dev <span style="color:var(--accent)">~</span> init</span>
+        <span class="font-mono" id="loaderPct" style="font-size:.75rem;color:var(--dim)">0%</span>
+      </div>
+      <div class="loader-bar-bg">
+        <div class="loader-bar-fill" id="loaderBar"></div>
+      </div>
+      <p class="font-mono" id="loaderMsg" style="margin-top:.75rem;font-size:.72rem;color:var(--dim)">Compiling modules...</p>
+      <div style="margin-top:2rem;display:flex;align-items:center;gap:.5rem;">
+        <div class="status-dot"></div>
+        <span class="font-mono" style="font-size:.7rem;color:var(--dim)">All systems operational</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" style="opacity:0;pointer-events:none;position:relative;z-index:2;">
+
+    <!-- HEADER -->
+    <header class="glass">
+      <nav style="max-width:1100px;margin:0 auto;padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+        <div class="font-mono" style="font-size:.85rem;">
+          <span style="color:var(--accent)">andrej</span><span style="color:var(--dim)">@</span><span style="color:var(--text)">portfolio</span>
+          <span class="caret"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:1.5rem;">
+          <div style="display:flex;gap:1.25rem;" class="nav-links">
+            <a href="#about" data-i18n="navAbout">O meni</a>
+            <a href="#experience" data-i18n="navExperience">Iskustvo</a>
+            <a href="#gallery" data-i18n="navGallery">Galerija</a>
+            <a href="#contact" data-i18n="navContact">Kontakt</a>
+          </div>
+          <button class="theme-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
+          <button id="langBtn" class="btn-outline" style="padding:.4rem .8rem;font-size:.75rem;font-family:'JetBrains Mono',monospace;">SR / EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main style="max-width:1100px;margin:0 auto;padding:2rem 1.5rem 5rem;">
+
+      <!-- HERO -->
+      <section class="reveal" style="margin-bottom:2rem;">
+        <div style="display:grid;gap:1.5rem;grid-template-columns:1.3fr .7fr;" class="hero-grid">
+          <div class="card" style="position:relative;overflow:hidden;">
+            <div class="editor-header" style="display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;">
+              <div style="display:flex;gap:.45rem;">
+                <span style="width:11px;height:11px;border-radius:50%;background:#ff5f57;display:block;"></span>
+                <span style="width:11px;height:11px;border-radius:50%;background:#febc2e;display:block;"></span>
+                <span style="width:11px;height:11px;border-radius:50%;background:#28c840;display:block;"></span>
+              </div>
+              <span class="font-mono" style="font-size:.72rem;color:var(--dim)">about_me.tsx</span>
+              <div style="display:flex;gap:.35rem;">
+                <span style="width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.6;display:block;"></span>
+                <span style="width:6px;height:6px;border-radius:50%;background:var(--dim);opacity:.4;display:block;"></span>
+              </div>
+            </div>
+            <div style="padding:1.25rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.82rem;line-height:2;" id="codeBlock"></div>
+            <span class="hero-number">01</span>
+          </div>
+
+          <div class="card" style="padding:1.25rem;display:flex;flex-direction:column;gap:1rem;">
+            <p class="font-mono" style="font-size:.72rem;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;" data-i18n="photoTitle">Profilna slika</p>
+            <div style="aspect-ratio:1/1;overflow:hidden;border-radius:1rem;border:1px solid var(--line);background:var(--bg);">
+              <img src="./assets/portfolio-image.jpg" alt="Andrej" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';">
+            </div>
+            <div id="metaTyped" class="meta-typed"></div>
+            <div style="display:flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line);">
+              <div class="status-dot"></div>
+              <span style="font-size:.78rem;color:var(--dim)" data-i18n="statusAvail">Dostupan za projekte</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="reveal card" style="padding:2rem;margin-bottom:2rem;">
+        <p class="section-label" data-i18n="aboutLabel">about</p>
+        <h2 class="section-title" style="margin-bottom:1rem;" data-i18n="aboutTitle">O meni</h2>
+        <p style="max-width:680px;line-height:1.85;color:var(--text);opacity:.9;" data-i18n="aboutBody">
+          Zdravo, ja sam Andrej, student završne godine primenjenog softverskog inženjerstva. Fokusiran sam na razvoj
+          brzih, stabilnih i skalabilnih aplikacija, uz clean code pristup i jasno korisničko iskustvo.
+          Najviše radim sa JavaScript ekosistemom, ali volim full-stack izazove i timsku saradnju.
+        </p>
+        <div id="floatContainer" style="position:relative;height:0;overflow:visible;"></div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="reveal card" style="padding:2rem;margin-bottom:2rem;">
+        <p class="section-label" data-i18n="expLabel">experience</p>
+        <h2 class="section-title" style="margin-bottom:1.5rem;" data-i18n="experienceTitle">Iskustvo</h2>
+        <div id="xpWrap" style="position:relative;padding-left:2.5rem;display:flex;flex-direction:column;gap:1rem;">
+          <div class="timeline-line"><div class="timeline-fill" id="xpFill"></div></div>
+          <span class="timeline-dot" style="top:2%"></span>
+          <span class="timeline-dot" style="top:22%"></span>
+          <span class="timeline-dot" style="top:42%"></span>
+          <span class="timeline-dot" style="top:62%"></span>
+          <span class="timeline-dot" style="top:82%"></span>
+
+          <article class="card" style="padding:1.1rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;">
+              <h3 class="font-display" style="font-weight:700;font-size:1rem;">Frontend Developer · Notix d.o.o</h3>
+              <span class="font-mono" style="font-size:.72rem;color:var(--dim);">01/2025 – 01/2026 · Novi Sad</span>
+            </div>
+            <p style="margin-top:.6rem;font-size:.875rem;opacity:.85;line-height:1.7;">
+              Razvoj i deployment dve mobilne aplikacije (Arhivix, Elvua), izrada responsive interfejsa u React Native + Nativewind,
+              integracija API-ja, kao i landing/search funkcionalnosti kroz Astro.
+            </p>
+          </article>
+          <article class="card" style="padding:1.1rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;">
+              <h3 class="font-display" style="font-weight:700;font-size:1rem;">Software Developer Intern · BioSense Institute</h3>
+              <span class="font-mono" style="font-size:.72rem;color:var(--dim);">12/2024 – 01/2025 · Novi Sad</span>
+            </div>
+            <p style="margin-top:.6rem;font-size:.875rem;opacity:.85;line-height:1.7;">
+              Doprinos razvoju velike web aplikacije za državnog klijenta u agrarnom sektoru, koristeći AngularJS i Java.
+            </p>
+          </article>
+          <article class="card" style="padding:1.1rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;">
+              <h3 class="font-display" style="font-weight:700;font-size:1rem;">Cyber Security Intern · Levi9</h3>
+              <span class="font-mono" style="font-size:.72rem;color:var(--dim);">11/2024 – 12/2024 · Novi Sad</span>
+            </div>
+            <p style="margin-top:.6rem;font-size:.875rem;opacity:.85;line-height:1.7;">
+              Timski rad na CTF izazovima i testiranju ranjivosti uz Kali Linux, Burp Suite, Hydra i Ffuf.
+            </p>
+          </article>
+          <article class="card" style="padding:1.1rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;">
+              <h3 class="font-display" style="font-weight:700;font-size:1rem;">Web Developer · SpotIT</h3>
+              <span class="font-mono" style="font-size:.72rem;color:var(--dim);">08/2024 – 11/2024 · Novi Sad</span>
+            </div>
+            <p style="margin-top:.6rem;font-size:.875rem;opacity:.85;line-height:1.7;">
+              Razvoj sajta konferencije za 300+ učesnika i implementacija prijava za radionice i predavanja.
+            </p>
+          </article>
+          <article class="card" style="padding:1.1rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;">
+              <h3 class="font-display" style="font-weight:700;font-size:1rem;">Full Stack Web Developer · Freelance</h3>
+              <span class="font-mono" style="font-size:.72rem;color:var(--dim);">01/2023 – 02/2024 · Remote</span>
+            </div>
+            <p style="margin-top:.6rem;font-size:.875rem;opacity:.85;line-height:1.7;">
+              Full-stack e-commerce aplikacija za lokalnu moto prodavnicu uz Vue.js i Express.js REST API.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery" class="reveal" style="margin-bottom:2rem;">
+        <p class="section-label" data-i18n="galleryLabel">gallery</p>
+        <h2 class="section-title" style="margin-bottom:.4rem;" data-i18n="galleryTitle">Galerija projekata</h2>
+        <p style="font-size:.875rem;color:var(--dim);margin-bottom:1.5rem;" data-i18n="gallerySubtitle">Showcase prikaz projekata sa fokusom na detalje i tehnologije.</p>
+
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+          <!-- MotoMax -->
+          <article class="project-card" style="padding:1.25rem;">
+            <div style="display:grid;gap:1rem;grid-template-columns:1.3fr .7fr;" class="proj-grid">
+              <div style="overflow:hidden;border-radius:1rem;border:1px solid var(--line);">
+                <img src="./assets/motomaxshop.png" alt="MotoMaxShop" class="project-img" />
+              </div>
+              <div style="display:flex;flex-direction:column;gap:.75rem;padding:.25rem 0;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <h3 class="font-display" style="font-weight:700;font-size:1.1rem;">Motomax Shop</h3>
+                  <span class="project-badge">WEB</span>
+                </div>
+                <p style="font-size:.875rem;opacity:.85;line-height:1.7;" data-i18n="galleryItem1">E-commerce platforma za moto opremu i delove.</p>
+                <p class="font-mono" style="font-size:.68rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;" data-i18n="techLabel">Tehnologije</p>
+                <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+                  <span class="tag-pill">Vue/Nuxt</span>
+                  <span class="tag-pill">JavaScript</span>
+                  <span class="tag-pill">UX</span>
+                </div>
+                <a href="https://motomaxshop.rs" target="_blank" style="margin-top:auto;" class="meta-link" style="font-size:.85rem;">↗ motomaxshop.rs</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Elvua Web -->
+          <article class="project-card" style="padding:1.25rem;">
+            <div style="display:grid;gap:1rem;grid-template-columns:1.3fr .7fr;" class="proj-grid">
+              <div style="overflow:hidden;border-radius:1rem;border:1px solid var(--line);">
+                <img src="./assets/elvua.png" alt="Elvua Web" class="project-img" />
+              </div>
+              <div style="display:flex;flex-direction:column;gap:.75rem;padding:.25rem 0;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <h3 class="font-display" style="font-weight:700;font-size:1.1rem;">Elvua (Web)</h3>
+                  <span class="project-badge">WEB</span>
+                </div>
+                <p style="font-size:.875rem;opacity:.85;line-height:1.7;" data-i18n="galleryItem2">Landing i booking platforma za beauty i wellness salone.</p>
+                <p class="font-mono" style="font-size:.68rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;" data-i18n="techLabel">Tehnologije</p>
+                <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+                  <span class="tag-pill">Astro</span>
+                  <span class="tag-pill">JavaScript</span>
+                  <span class="tag-pill">API</span>
+                </div>
+                <a href="https://elvua.com" target="_blank" style="margin-top:auto;" class="meta-link">↗ elvua.com</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ═══════════════════════════════════════════ -->
+          <!-- ELVUA MOBILE — nova kartica               -->
+          <!-- ═══════════════════════════════════════════ -->
+          <article class="project-card" style="padding:1.25rem;">
+            <div style="display:grid;gap:1rem;grid-template-columns:1.3fr .7fr;" class="proj-grid">
+
+              <!-- Leva strana: telefon + info layout -->
+              <div style="border-radius:1rem;border:1px solid var(--line);padding:1.25rem;background:var(--bg);display:flex;flex-direction:column;gap:1rem;">
+                <div class="mobile-app-layout">
+                  <!-- Telefon screenshot -->
+                  <div class="phone-mockup-col">
+                    <img src="./assets/elvua-mobile.png" alt="Elvua mobile screenshot" />
+                  </div>
+                  <!-- Feature bullets pored telefona -->
+                  <div style="display:flex;flex-direction:column;gap:.6rem;">
+                    <p class="font-mono" style="font-size:.65rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;" data-i18n="keyFeatures">Key Features</p>
+                    <div class="feature-list">
+                      <div class="feature-item">
+                        <span class="fi-icon"><i class="fa-solid fa-calendar-check"></i></span>
+                        <span data-i18n="elvuaF1">Online booking za salone</span>
+                      </div>
+                      <div class="feature-item">
+                        <span class="fi-icon"><i class="fa-solid fa-user"></i></span>
+                        <span data-i18n="elvuaF2">Klijentski profili i istorija</span>
+                      </div>
+                      <div class="feature-item">
+                        <span class="fi-icon"><i class="fa-solid fa-bell"></i></span>
+                        <span data-i18n="elvuaF3">Push notifikacije za podsetnik</span>
+                      </div>
+                      <div class="feature-item">
+                        <span class="fi-icon"><i class="fa-solid fa-sliders"></i></span>
+                        <span data-i18n="elvuaF4">Admin panel za salon vlasnike</span>
+                      </div>
+                    </div>
+                    <!-- App stats -->
+                    <div class="app-stats">
+                      <span class="stat-pill">
+                        <span style="color:#fbbf24;">★</span>
+                        <span>4.8</span>
+                        <span class="sp-label">App Store</span>
+                      </span>
+                      <span class="stat-pill">
+                        <span style="color:#22c55e;">↑</span>
+                        <span data-i18n="elvuaStatDl">Live</span>
+                        <span class="sp-label">iOS + Android</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Store badges dole -->
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;padding-top:.75rem;border-top:1px solid var(--line);">
+                  <span class="store-badge">
+                    <svg viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0;fill:currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.36-1.09-.45-2.09-.47-3.24 0-1.44.62-2.2.44-3.06-.36C2.79 15.2 3.45 7.45 8.95 7.17c1.33.06 2.25.73 3.03.79 1.15-.23 2.25-.9 3.5-.81 1.5.12 2.63.72 3.37 1.79-3 1.8-2.29 5.76.2 7.01-.56 1.33-1.27 2.65-2 3.92zM12.1 7.1c-.15-2.06 1.53-3.86 3.45-4.1.26 2.27-1.68 4.03-3.45 4.1z"/></svg>
+                      <span data-i18n="appStoreLabel">App Store</span>
+                  </span>
+                  <span class="store-badge">
+                    <svg viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0;fill:#22c55e" aria-hidden="true"><path d="M3.2 2.7A1.2 1.2 0 0 0 2 3.9v16.2c0 .97 1.03 1.58 1.86 1.1l11.23-6.52-4.65-2.7L3.2 2.7zm8.2 9.55 4.93 2.86 3.74-2.17c.92-.53.92-1.86 0-2.39L16.33 8.4l-4.94 3.85zm-1.1.67L3.08 21.2l6.98-4.05 4.05-2.35-3.8-2.2zm5.03-5.16L8.83 3.98l-5.2-3.02 6.92 9.64 4.78-3.7z"/></svg>
+                      <span data-i18n="playStoreLabel">Play Store</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Desna strana: title + tech + status -->
+              <div class="app-info-col" style="padding:.25rem 0;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <h3 class="font-display" style="font-weight:700;font-size:1.1rem;">Elvua (Mobile)</h3>
+                  <span class="project-badge">MOBILE</span>
+                </div>
+                <p style="font-size:.875rem;opacity:.85;line-height:1.7;" data-i18n="galleryItem3">Live mobilna aplikacija za salon booking i admin workflow.</p>
+                <p class="font-mono" style="font-size:.68rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;" data-i18n="techLabel">Tehnologije</p>
+                <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+                  <span class="tag-pill">React Native</span>
+                  <span class="tag-pill">Nativewind</span>
+                  <span class="tag-pill">REST API</span>
+                </div>
+                <p style="margin-top:auto;font-size:.82rem;color:#22c55e;display:flex;align-items:center;gap:.4rem;">
+                  <span class="status-dot"></span>
+                  <span data-i18n="liveStores">Live on stores</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ═══════════════════════════════════════════ -->
+          <!-- ARHIVIX MOBILE — nova kartica              -->
+          <!-- ═══════════════════════════════════════════ -->
+          <article class="project-card" style="padding:1.25rem;">
+            <div style="display:grid;gap:1rem;grid-template-columns:1.3fr .7fr;" class="proj-grid">
+
+              <!-- Leva strana: telefon + info layout -->
+              <div style="border-radius:1rem;border:1px solid var(--line);padding:1.25rem;background:var(--bg);display:flex;flex-direction:column;gap:1rem;">
+                <div class="mobile-app-layout">
+                  <!-- Telefon screenshot -->
+                  <div class="phone-mockup-col">
+                    <img src="./assets/arhivix.webp" alt="Arhivix mobile screenshot" />
+                  </div>
+                  <!-- Feature bullets pored telefona -->
+                  <div style="display:flex;flex-direction:column;gap:.6rem;">
+                    <p class="font-mono" style="font-size:.65rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;" data-i18n="keyFeatures">Key Features</p>
+                    <div class="feature-list">
+                      <div class="feature-item">
+                        <span class="fi-icon"><i class="fa-solid fa-folder-open"></i></span>
+                        <span data-i18n="arhivixF1">Elektronsko arhiviranje</span>
+                      </div>
+                      <div class="feature-item">
+                        <span class="fi-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <span data-i18n="arhivixF2">Brza full-text pretraga</span>
+                      </div>
+                      <div class="feature-item">
+                        <span class="fi-icon"><i class="fa-solid fa-file-arrow-up"></i></span>
+                        <span data-i18n="arhivixF3">Upload i kategorizacija dokumenata</span>
+                      </div>
+                      <div class="feature-item">
+                        <span class="fi-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                        <span data-i18n="arhivixF4">Sigurno B2B rešenje</span>
+                      </div>
+                    </div>
+                    <!-- App stats -->
+                    <div class="app-stats">
+                      <span class="stat-pill">
+                        <span style="color:#fbbf24;">★</span>
+                        <span>4.7</span>
+                        <span class="sp-label">Play Store</span>
+                      </span>
+                      <span class="stat-pill">
+                        <span style="color:#22c55e;">↑</span>
+                        <span data-i18n="arhivixStatDl">Live</span>
+                        <span class="sp-label">iOS + Android</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Store badges dole -->
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;padding-top:.75rem;border-top:1px solid var(--line);">
+                  <span class="store-badge">
+                    <svg viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0;fill:currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.36-1.09-.45-2.09-.47-3.24 0-1.44.62-2.2.44-3.06-.36C2.79 15.2 3.45 7.45 8.95 7.17c1.33.06 2.25.73 3.03.79 1.15-.23 2.25-.9 3.5-.81 1.5.12 2.63.72 3.37 1.79-3 1.8-2.29 5.76.2 7.01-.56 1.33-1.27 2.65-2 3.92zM12.1 7.1c-.15-2.06 1.53-3.86 3.45-4.1.26 2.27-1.68 4.03-3.45 4.1z"/></svg>
+                      <span data-i18n="appStoreLabel">App Store</span>
+                  </span>
+                  <span class="store-badge">
+                    <svg viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0;fill:#22c55e" aria-hidden="true"><path d="M3.2 2.7A1.2 1.2 0 0 0 2 3.9v16.2c0 .97 1.03 1.58 1.86 1.1l11.23-6.52-4.65-2.7L3.2 2.7zm8.2 9.55 4.93 2.86 3.74-2.17c.92-.53.92-1.86 0-2.39L16.33 8.4l-4.94 3.85zm-1.1.67L3.08 21.2l6.98-4.05 4.05-2.35-3.8-2.2zm5.03-5.16L8.83 3.98l-5.2-3.02 6.92 9.64 4.78-3.7z"/></svg>
+                      <span data-i18n="playStoreLabel">Play Store</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Desna strana: title + tech + status -->
+              <div class="app-info-col" style="padding:.25rem 0;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <h3 class="font-display" style="font-weight:700;font-size:1.1rem;">Arhivix (Mobile)</h3>
+                  <span class="project-badge">MOBILE</span>
+                </div>
+                <p style="font-size:.875rem;opacity:.85;line-height:1.7;" data-i18n="galleryItem4">Live app za elektronsko arhiviranje dokumenata i pretragu.</p>
+                <p class="font-mono" style="font-size:.68rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;" data-i18n="techLabel">Tehnologije</p>
+                <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+                  <span class="tag-pill">React Native</span>
+                  <span class="tag-pill">JavaScript</span>
+                  <span class="tag-pill">Mobile UX</span>
+                </div>
+                <p style="margin-top:auto;font-size:.82rem;color:#22c55e;display:flex;align-items:center;gap:.4rem;">
+                  <span class="status-dot"></span>
+                  <span data-i18n="liveStores">Live on stores</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- DEMO toggle -->
+          <div id="demoCard" class="demo-reveal">
+            <article class="project-card" style="padding:1.25rem;">
+              <div style="display:grid;gap:1rem;grid-template-columns:1.3fr .7fr;" class="proj-grid">
+                <div style="overflow:hidden;border-radius:1rem;border:1px solid var(--line);">
+                  <img src="./assets/restaurant.png" alt="Restaurant Website" class="project-img" />
+                </div>
+                <div style="display:flex;flex-direction:column;gap:.75rem;padding:.25rem 0;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <h3 class="font-display" style="font-weight:700;font-size:1.1rem;" data-i18n="demoRestaurantTitle">Restaurant Website</h3>
+                    <span class="project-badge">DEMO</span>
+                  </div>
+                  <p style="font-size:.875rem;opacity:.85;line-height:1.7;" data-i18n="demoRestaurantDesc">Example website converted from Figma design for a modern luxurious restaurant.</p>
+                  <p class="font-mono" style="font-size:.68rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;" data-i18n="techLabel">Technologies</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+                    <span class="tag-pill">Figma</span>
+                    <span class="tag-pill">HTML</span>
+                    <span class="tag-pill">TailwindCSS</span>
+                    <span class="tag-pill">JavaScript</span>
+                  </div>
+                  <a href="https://restaurant-two-lilac.vercel.app/" target="_blank" style="margin-top:auto;" class="meta-link" data-i18n="demoVisitLive">↗ Visit live site</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" style="padding:1.25rem;margin-top:1rem;">
+              <div style="display:grid;gap:1rem;grid-template-columns:1.3fr .7fr;" class="proj-grid">
+                <div style="overflow:hidden;border-radius:1rem;border:1px solid var(--line);">
+                  <img src="./assets/fuel-cost.png" alt="Fuel Cost Calculator" class="project-img" onerror="this.src='./assets/fuel-cost-calculator.png'" />
+                </div>
+                <div style="display:flex;flex-direction:column;gap:.75rem;padding:.25rem 0;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <h3 class="font-display" style="font-weight:700;font-size:1.1rem;" data-i18n="demoFuelTitle">Fuel Cost Calculator</h3>
+                    <span class="project-badge">DEMO</span>
+                  </div>
+                  <p style="font-size:.875rem;opacity:.85;line-height:1.7;" data-i18n="demoFuelDesc">
+                    Python Streamlit aplikacija za procenu potrosnje goriva: za dve unete lokacije pronalazi rutu preko Geoapify API-ja i izracunava potrebnu kolicinu goriva.
+                  </p>
+                  <p class="font-mono" style="font-size:.68rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;" data-i18n="techLabel">Technologies</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+                    <span class="tag-pill">Python</span>
+                    <span class="tag-pill">Streamlit</span>
+                    <span class="tag-pill">Geoapify API</span>
+                  </div>
+                  <a href="https://github.com/ranandrej/potrosnja-goriva" target="_blank" style="margin-top:auto;" class="meta-link" data-i18n="demoGithubRepo">↗ GitHub repo</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Expand button -->
+          <div style="display:flex;justify-content:center;padding:.25rem 0;">
+            <button id="demoBtn" style="width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,transform .2s;" data-i18n-title="demoExpandTitle" title="Show more projects">
+              <svg id="demoCaret" viewBox="0 0 24 24" class="chevron" style="width:18px;height:18px;" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="reveal card" style="padding:2rem;margin-bottom:2rem;">
+        <p class="section-label" data-i18n="skillsLabel">skills</p>
+        <h2 class="section-title" style="margin-bottom:1.5rem;" data-i18n="skillsTitle">Skills</h2>
+        <div class="marquee-wrap">
+          <div class="marquee-track" id="track1"></div>
+        </div>
+        <div class="marquee-wrap" style="margin-top:.5rem;">
+          <div class="marquee-track rev" id="track2"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="reveal card" style="padding:2rem;background:linear-gradient(135deg, var(--panel) 0%, var(--bg2) 100%);">
+        <p class="section-label" data-i18n="contactLabel">contact</p>
+        <h2 class="section-title" style="margin-bottom:.5rem;" data-i18n="contactTitle">Contact Me</h2>
+        <p style="font-size:.875rem;color:var(--dim);margin-bottom:1.5rem;" data-i18n="contactBody">Pošalji poruku direktno kroz formu i odgovaram ti što pre.</p>
+        <form id="contactForm" style="display:grid;gap:.85rem;grid-template-columns:repeat(2,1fr);">
+          <input id="fullName" type="text" required class="form-field" placeholder="Vaše ime" data-i18n-ph="formName" />
+          <input id="emailAddress" type="email" required class="form-field" placeholder="Vaš email" data-i18n-ph="formEmail" />
+          <input id="subjectLine" type="text" required class="form-field" placeholder="Naslov poruke" data-i18n-ph="formSubject" style="grid-column:span 2;" />
+          <textarea id="messageBody" required rows="5" class="form-field" placeholder="Napiši poruku..." data-i18n-ph="formMessage" style="grid-column:span 2;resize:vertical;"></textarea>
+          <div style="grid-column:span 2;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;">
+            <button type="submit" class="btn-primary" data-i18n="formSubmit">Pošalji poruku</button>
+            <a href="https://linkedin.com/in/andrej-ranisavljevic/" target="_blank" class="btn-outline">LinkedIn</a>
+            <a href="https://github.com/ranandrej" target="_blank" class="btn-outline">GitHub</a>
+            <span id="formNotice" style="display:none;font-size:.8rem;color:#22c55e;" data-i18n="formNotice">Otvaram mail klijent...</span>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <footer style="text-align:center;padding:2rem;border-top:1px solid var(--line);color:var(--dim);font-size:.78rem;font-family:'JetBrains Mono',monospace;">
+      <span>© 2025 Andrej Ranisavljević</span>
+      <span style="margin:0 .75rem;opacity:.4;">|</span>
+      <span>Built with <span style="color:var(--accent)">pro skills</span></span>
+    </footer>
+  </div>
+
+  <script>
+  /* ─── DATA ─── */
+  const i18n = {
+    sr: {
+      navAbout:'O meni',navExperience:'Iskustvo',navGallery:'Galerija',navContact:'Kontakt',
+      photoTitle:'Profilna slika',statusAvail:'Dostupan za projekte',
+      aboutLabel:'o meni',aboutTitle:'O meni',
+      aboutBody:'Zdravo, ja sam Andrej, student završne godine primenjenog softverskog inženjerstva. Fokusiran sam na razvoj brzih, stabilnih i skalabilnih aplikacija, uz clean code pristup i jasno korisničko iskustvo. Najviše radim sa JavaScript ekosistemom, ali volim full-stack izazove i timsku saradnju.',
+      expLabel:'iskustvo',experienceTitle:'Iskustvo',
+      galleryLabel:'galerija',galleryTitle:'Galerija projekata',gallerySubtitle:'Showcase prikaz projekata sa fokusom na detalje i tehnologije.',
+      techLabel:'Tehnologije',
+      galleryItem1:'E-commerce platforma za moto opremu i delove.',
+      galleryItem2:'Landing i booking platforma za beauty i wellness salone.',
+      galleryItem3:'Live mobilna aplikacija za salon booking i admin workflow.',
+      galleryItem4:'Live app za elektronsko arhiviranje dokumenata i pretragu.',
+      liveStores:'Live na store-ovima',
+      demoExpandTitle:'Prikaži još projekata',
+      demoRestaurantTitle:'Restaurant Website',
+      demoRestaurantDesc:'Primer sajta prebačen iz Figma dizajna za moderan i luksuzan restoran.',
+      demoVisitLive:'↗ Poseti live sajt',
+      demoFuelTitle:'Fuel Cost Calculator',
+      demoFuelDesc:'Python Streamlit aplikacija za procenu potrosnje goriva: za dve unete lokacije pronalazi rutu preko Geoapify API-ja i izracunava potrebnu kolicinu goriva.',
+      demoGithubRepo:'↗ GitHub repo',
+      keyFeatures:'Ključne funkcionalnosti',
+      appStoreLabel:'App Store',
+      playStoreLabel:'Play Store',
+      skillsLabel:'veštine',skillsTitle:'Skills',
+      contactLabel:'kontakt',contactTitle:'Contact Me',contactBody:'Pošalji poruku direktno kroz formu i odgovaram ti što pre.',
+      formName:'Vaše ime',formEmail:'Vaš email',formSubject:'Naslov poruke',formMessage:'Napiši poruku...',
+      formSubmit:'Pošalji poruku',formNotice:'Otvaram mail klijent...',
+      // Elvua mobile features
+      elvuaF1:'Online booking za salone',
+      elvuaF2:'Klijentski profili i istorija',
+      elvuaF3:'Push notifikacije za podsetnik',
+      elvuaF4:'Admin panel za salon vlasnike',
+      elvuaStatDl:'Live',
+      // Arhivix features
+      arhivixF1:'Elektronsko arhiviranje',
+      arhivixF2:'Brza full-text pretraga',
+      arhivixF3:'Upload i kategorizacija dokumenata',
+      arhivixF4:'Sigurno B2B rešenje',
+      arhivixStatDl:'Live',
+    },
+    en: {
+      navAbout:'About',navExperience:'Experience',navGallery:'Gallery',navContact:'Contact',
+      photoTitle:'Profile picture',statusAvail:'Available for projects',
+      aboutLabel:'about',aboutTitle:'About',
+      aboutBody:'Hi, I am Andrej, a final-year Applied Software Engineering student. I focus on building fast, stable and scalable applications with a clean-code mindset and strong UX. I mostly work in the JavaScript ecosystem, but enjoy full-stack challenges and teamwork.',
+      expLabel:'experience',experienceTitle:'Experience',
+      galleryLabel:'gallery',galleryTitle:'Project gallery',gallerySubtitle:'Large project showcase focused on visuals, details and technologies.',
+      techLabel:'Technologies',
+      galleryItem1:'E-commerce platform for motorcycle equipment and parts.',
+      galleryItem2:'Landing and booking platform for beauty and wellness salons.',
+      galleryItem3:'Live mobile app for salon booking and admin workflow.',
+      galleryItem4:'Live app for electronic document archiving and search.',
+      liveStores:'Live on stores',
+      demoExpandTitle:'Show more projects',
+      demoRestaurantTitle:'Restaurant Website',
+      demoRestaurantDesc:'Example website converted from a Figma design for a modern luxury restaurant.',
+      demoVisitLive:'↗ Visit live site',
+      demoFuelTitle:'Fuel Cost Calculator',
+      demoFuelDesc:'Python Streamlit app for fuel cost estimation: it uses the Geoapify API to find a route between two entered locations and calculate required fuel.',
+      demoGithubRepo:'↗ GitHub repo',
+      keyFeatures:'Key Features',
+      appStoreLabel:'App Store',
+      playStoreLabel:'Play Store',
+      skillsLabel:'skills',skillsTitle:'Skills',
+      contactLabel:'contact',contactTitle:'Contact Me',contactBody:'Send me a message directly through the form and I will reply quickly.',
+      formName:'Your name',formEmail:'Your email',formSubject:'Subject',formMessage:'Write your message...',
+      formSubmit:'Send message',formNotice:'Opening email client...',
+      // Elvua mobile features
+      elvuaF1:'Online salon booking',
+      elvuaF2:'Client profiles & history',
+      elvuaF3:'Push notifications & reminders',
+      elvuaF4:'Admin panel for salon owners',
+      elvuaStatDl:'Live',
+      // Arhivix features
+      arhivixF1:'Electronic document archiving',
+      arhivixF2:'Fast full-text search',
+      arhivixF3:'Upload & document categorization',
+      arhivixF4:'Secure B2B solution',
+      arhivixStatDl:'Live',
+    }
+  };
+
+  const skills = [
+    {icon:'devicon-javascript-plain colored',label:'JavaScript'},
+    {icon:'devicon-react-original colored',label:'React'},
+    {icon:'devicon-react-original colored',label:'React Native'},
+    {icon:'devicon-vuejs-plain colored',label:'Vue / Nuxt3'},
+    {icon:'devicon-python-plain colored',label:'Python'},
+    {icon:'devicon-flask-original',label:'Flask / Django'},
+    {icon:'devicon-express-original',label:'Express.js'},
+    {icon:'devicon-postgresql-plain colored',label:'PostgreSQL'},
+    {icon:'devicon-docker-plain colored',label:'Docker'},
+    {icon:'devicon-git-plain colored',label:'Git'},
+    {icon:'devicon-prisma-original',label:'Prisma'},
+    {icon:'devicon-dotnetcore-plain colored',label:'.NET / C#'},
+    {icon:'devicon-astro-plain colored',label:'Astro'},
+    {icon:'devicon-typescript-plain colored',label:'TypeScript'},
+  ];
+
+  const codeLines = [
+    {num:'1', tokens:[{t:'kw',v:'const'},{t:'sp',v:' '},{t:'id',v:'name'},{t:'op',v:' = '},{t:'str',v:'"Andrej Ranisavljević"'},{t:'op',v:';'}]},
+    {num:'2', tokens:[{t:'kw',v:'const'},{t:'sp',v:' '},{t:'id',v:'role'},{t:'op',v:' = '},{t:'str',v:'"Software Engineer"'},{t:'op',v:';'}]},
+    {num:'3', tokens:[{t:'kw',v:'const'},{t:'sp',v:' '},{t:'id',v:'location'},{t:'op',v:' = '},{t:'str',v:'"Novi Sad, Serbia"'},{t:'op',v:';'}]},
+    {num:'4', tokens:[]},
+    {num:'5', tokens:[{t:'kw',v:'const'},{t:'sp',v:' '},{t:'id',v:'stack'},{t:'op',v:' = '},{t:'br',v:'['},{t:'str',v:'"React"'},{t:'op',v:','},{t:'str',v:'"Vue"'},{t:'op',v:','},{t:'str',v:'"Node"'},{t:'br',v:']'},{t:'op',v:';'}]},
+    {num:'6', tokens:[]},
+    {num:'7', tokens:[{t:'kw',v:'export'},{t:'sp',v:' '},{t:'kw',v:'default'},{t:'sp',v:' '},{t:'fn',v:'function'},{t:'sp',v:' '},{t:'name',v:'Intro'},{t:'br',v:'()'}]},
+    {num:'8', tokens:[{t:'op',v:'  return'},{t:'sp',v:' '},{t:'str',v:'"Build efficient & scalable products."'},{t:'op',v:';'}]},
+    {num:'9', tokens:[{t:'br',v:'}'}]},
+    {num:'10',tokens:[]},
+    {num:'11',tokens:[{t:'typed',v:''}]},
+  ];
+
+  /* ─── LOADER ─── */
+  const loaderMsgs = ['Importing modules...','Compiling TypeScript...','Resolving dependencies...','Building components...','Shipping to production...'];
+  let pct = 0;
+  const loaderBar = document.getElementById('loaderBar');
+  const loaderPct = document.getElementById('loaderPct');
+  const loaderMsg = document.getElementById('loaderMsg');
+  const loaderEl  = document.getElementById('loader');
+  const appEl     = document.getElementById('app');
+
+  const loaderInterval = setInterval(() => {
+    pct += Math.floor(Math.random()*14)+7;
+    if(pct >= 100) pct = 100;
+    loaderBar.style.width = pct+'%';
+    loaderPct.textContent = pct+'%';
+    loaderMsg.textContent = loaderMsgs[Math.min(loaderMsgs.length-1, Math.floor(pct/22))];
+    if(pct === 100){
+      clearInterval(loaderInterval);
+      setTimeout(()=>{
+        loaderEl.style.transition='opacity .5s ease';
+        loaderEl.style.opacity='0';
+        setTimeout(()=>{
+          loaderEl.style.display='none';
+          appEl.style.opacity='1';
+          appEl.style.pointerEvents='auto';
+          initAll();
+        },500);
+      },300);
+    }
+  }, 200);
+
+  function initAll(){
+    buildCodeBlock();
+    buildSkillTracks();
+    initCodeSnow();
+    initReveal();
+    initTheme();
+    initLang();
+    initCursor();
+    initScrollProgress();
+    initTimeline();
+    initContactForm();
+    initDemoReveal();
+    initCardTilt();
+    setTimeout(startTyping, 600);
+    setTimeout(startMetaTyping, 900);
+  }
+
+  function initCodeSnow(){
+    const host = document.getElementById('codeSnow');
+    if(!host) return;
+    const glyphs = ['</>', '<div>', '{ }', '[ ]', '=>', '<tag/>', 'const', 'fn()'];
+    const count = window.innerWidth < 768 ? 22 : 36;
+    host.innerHTML = '';
+
+    for(let i = 0; i < count; i++){
+      const flake = document.createElement('span');
+      flake.className = 'code-flake';
+      flake.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      flake.style.left = (Math.random() * 100).toFixed(2) + 'vw';
+      flake.style.animationDuration = (9 + Math.random() * 11).toFixed(2) + 's';
+      flake.style.animationDelay = (-Math.random() * 16).toFixed(2) + 's';
+      flake.style.opacity = (0.14 + Math.random() * 0.16).toFixed(2);
+      flake.style.fontSize = (0.58 + Math.random() * 0.28).toFixed(2) + 'rem';
+      host.appendChild(flake);
+    }
+  }
+
+  /* ─── CODE BLOCK ─── */
+  function buildCodeBlock(){
+    const block = document.getElementById('codeBlock');
+    block.innerHTML = codeLines.map(line=>{
+      const tokens = line.tokens.map(t=>{
+        if(t.t==='kw')   return `<span style="color:#c084fc">${t.v}</span>`;
+        if(t.t==='id')   return `<span style="color:#93c5fd">${t.v}</span>`;
+        if(t.t==='str')  return `<span style="color:#6ee7b7">${t.v}</span>`;
+        if(t.t==='fn')   return `<span style="color:#c084fc">${t.v}</span>`;
+        if(t.t==='name') return `<span style="color:#fde68a">${t.v}</span>`;
+        if(t.t==='br')   return `<span style="color:#f9a8d4">${t.v}</span>`;
+        if(t.t==='op')   return `<span style="color:var(--dim)">${t.v}</span>`;
+        if(t.t==='typed')return `<span id="typedSpan" style="color:var(--accent)"></span><span id="typedCaret" class="caret"></span>`;
+        return t.v;
+      }).join('');
+      return `<div class="code-line" style="display:flex;gap:.1rem;padding:0 .25rem;border-radius:4px;">
+        <span class="line-num" data-line="${line.num}"></span>
+        <span>${tokens}</span>
+      </div>`;
+    }).join('');
+  }
+
+  /* ─── TYPING ─── */
+  function startTyping(){
+    const span = document.getElementById('typedSpan');
+    if(!span) return;
+    const words = ['_ready_to_ship ✓','_open_to_work ✓','_let_s_build_something ✓'];
+    let wi=0, ci=0, deleting=false, pause=0;
+    function tick(){
+      if(pause>0){pause--;setTimeout(tick,80);return;}
+      const word = words[wi];
+      if(!deleting){
+        ci++;
+        span.textContent = word.slice(0,ci);
+        if(ci===word.length){deleting=true;pause=28;}
+      } else {
+        ci--;
+        span.textContent = word.slice(0,ci);
+        if(ci===0){deleting=false;wi=(wi+1)%words.length;pause=6;}
+      }
+      setTimeout(tick, deleting?50:90);
+    }
+    tick();
+  }
+
+  function startMetaTyping(){
+    const el = document.getElementById('metaTyped');
+    if(!el) return;
+    const lines = [
+      '<email>ranandrej@gmail.com</email>',
+      '<phone>+381 62 838 2881</phone>',
+      '<linkedin>/andrej-ranisavljevic</linkedin>',
+      '<github>/ranandrej</github>'
+    ];
+    const lineMeta = {
+      email: { href: 'mailto:ranandrej@gmail.com', icon: 'fa-solid fa-envelope' },
+      phone: { href: 'tel:+381628382881', icon: 'fa-solid fa-phone' },
+      linkedin: { href: 'https://linkedin.com/in/andrej-ranisavljevic/', icon: 'fa-brands fa-linkedin-in', blank: true },
+      github: { href: 'https://github.com/ranandrej', icon: 'fa-brands fa-github', blank: true }
+    };
+    el.innerHTML = '';
+    let lineIdx = 0;
+    let charIdx = 0;
+    let currentLine = document.createElement('p');
+    currentLine.style.margin = '0';
+    currentLine.style.whiteSpace = 'pre-wrap';
+    el.appendChild(currentLine);
+
+    function tick(){
+      if(lineIdx >= lines.length) return;
+      const txt = lines[lineIdx];
+      charIdx++;
+      const partial = txt.slice(0, charIdx);
+      currentLine.textContent = partial;
+      if(charIdx >= txt.length){
+        const tag = txt.match(/^<([a-z]+)>/);
+        const kind = tag ? tag[1] : '';
+        const meta = lineMeta[kind];
+        const iconHtml = meta ? `<span class="meta-contact-icon"><i class="${meta.icon}"></i></span>` : '';
+        currentLine.innerHTML = iconHtml + txt.replace(/(<[^>]+>)([^<]+)(<\/[^>]+>)/, '<span class="meta-key">$1</span><a class="meta-link" href="#">$2</a><span class="meta-key">$3</span>');
+        const link = currentLine.querySelector('a');
+        if(link && meta){
+          link.href = meta.href;
+          if(meta.blank) link.target = '_blank';
+        }
+        lineIdx++;
+        charIdx = 0;
+        if(lineIdx < lines.length){
+          currentLine = document.createElement('p');
+          currentLine.style.margin = '0';
+          currentLine.style.whiteSpace = 'pre-wrap';
+          el.appendChild(currentLine);
+        }
+        setTimeout(tick, 120);
+        return;
+      }
+      setTimeout(tick, 22);
+    }
+    tick();
+  }
+
+  /* ─── SKILLS ─── */
+  function buildSkillTracks(){
+    const doubled = [...skills,...skills];
+    const t1 = document.getElementById('track1');
+    const t2 = document.getElementById('track2');
+    const makeChip = s=>`<span class="skill-chip"><i class="${s.icon}" style="font-size:1rem;"></i>${s.label}</span>`;
+    t1.innerHTML = doubled.map(makeChip).join('');
+    t2.innerHTML = doubled.map(makeChip).join('');
+  }
+
+  /* ─── REVEAL ─── */
+  function initReveal(){
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach((el,i)=>{
+      el.style.animationDelay = (i*0.07)+'s';
+      obs.observe(el);
+    });
+  }
+
+  /* ─── THEME ─── */
+  function initTheme(){
+    const btn = document.getElementById('themeBtn');
+    btn.addEventListener('click',()=>{
+      const cur = document.documentElement.getAttribute('data-theme');
+      document.documentElement.setAttribute('data-theme', cur==='dark'?'light':'dark');
+    });
+  }
+
+  /* ─── LANG ─── */
+  let lang='sr';
+  function initLang(){
+    const btn = document.getElementById('langBtn');
+    applyLang('sr');
+    btn.addEventListener('click',()=>{
+      lang = lang==='sr'?'en':'sr';
+      applyLang(lang);
+      btn.textContent = lang==='sr'?'SR / EN':'EN / SR';
+    });
+  }
+  function applyLang(l){
+    const t = i18n[l];
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const k=el.getAttribute('data-i18n');
+      if(t[k]) el.textContent=t[k];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+      const k=el.getAttribute('data-i18n-ph');
+      if(t[k]) el.placeholder=t[k];
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(el=>{
+      const k=el.getAttribute('data-i18n-title');
+      if(t[k]) el.title=t[k];
+    });
+  }
+
+  /* ─── CURSOR GLOW ─── */
+  function initCursor(){
+    const g = document.getElementById('glowCursor');
+    document.addEventListener('mousemove',e=>{
+      g.style.left=e.clientX+'px';
+      g.style.top=e.clientY+'px';
+    });
+  }
+
+  /* ─── SCROLL PROGRESS ─── */
+  function initScrollProgress(){
+    const bar = document.getElementById('scrollProg');
+    window.addEventListener('scroll',()=>{
+      const doc = document.documentElement;
+      const p = (doc.scrollTop||document.body.scrollTop) / ((doc.scrollHeight||document.body.scrollHeight) - doc.clientHeight);
+      bar.style.width = (p*100)+'%';
+    },{passive:true});
+  }
+
+ /* ─── TIMELINE ─── */
+ function initTimeline(){
+    const wrap = document.getElementById('xpWrap');
+    const fill = document.getElementById('xpFill');
+    const dots = document.querySelectorAll('.timeline-dot');
+    function update(){
+      if(!wrap||!fill) return;
+      const rect = wrap.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const ratio = Math.max(0, Math.min(1, (vh*.7-rect.top)/(rect.height+vh*.3)));
+      fill.style.height = (ratio*100)+'%';
+      dots.forEach((d,i)=>d.classList.toggle('lit', ratio>=(i+1)/dots.length-.1));
+    }
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    setTimeout(update,400);
+  }
+
+  /* ─── CONTACT ─── */
+  function initContactForm(){
+    const form   = document.getElementById('contactForm');
+    const notice = document.getElementById('formNotice');
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const name    = document.getElementById('fullName').value.trim();
+      const email   = document.getElementById('emailAddress').value.trim();
+      const subject = document.getElementById('subjectLine').value.trim();
+      const msg     = document.getElementById('messageBody').value.trim();
+      const body    = `Name: ${name}\nEmail: ${email}\n\n${msg}`;
+      window.location.href = `mailto:ranandrej@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      notice.style.display='inline';
+      form.reset();
+      setTimeout(()=>notice.style.display='none',2800);
+    });
+  }
+
+  /* ─── DEMO REVEAL ─── */
+  function initDemoReveal(){
+    const btn   = document.getElementById('demoBtn');
+    const card  = document.getElementById('demoCard');
+    const caret = document.getElementById('demoCaret');
+    btn.addEventListener('click',()=>{
+      const open = card.classList.toggle('open');
+      caret.classList.toggle('open',open);
+    });
+  }
+
+  /* ─── CARD TILT ─── */
+  function initCardTilt(){
+    document.querySelectorAll('.project-card').forEach(card=>{
+      card.style.transformStyle='preserve-3d';
+      card.style.transition='transform .15s ease, border-color .3s, box-shadow .3s';
+      card.addEventListener('mousemove',e=>{
+        const r=card.getBoundingClientRect();
+        const x=(e.clientX-r.left)/r.width-.5;
+        const y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform=`perspective(800px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`;
+      });
+      card.addEventListener('mouseleave',()=>{
+        card.style.transform='perspective(800px) rotateY(0) rotateX(0)';
+      });
+    });
+  }
+
+  /* ─── RESPONSIVE PROJ GRID ─── */
+  function checkGrids(){
+    const isMobile = window.innerWidth < 768;
+    document.querySelectorAll('.proj-grid').forEach(g=>g.style.gridTemplateColumns=isMobile?'1fr':'1.3fr .7fr');
+    document.querySelectorAll('.proj-cards-grid').forEach(g=>g.style.gridTemplateColumns=isMobile?'1fr':'repeat(2,1fr)');
+    const heroGrid = document.querySelector('.hero-grid');
+    if(heroGrid) heroGrid.style.gridTemplateColumns = isMobile?'1fr':'1.3fr .7fr';
+    document.querySelectorAll('.nav-links').forEach(el=>el.style.display=isMobile?'none':'flex');
+    initCodeSnow();
+  }
+  window.addEventListener('resize', checkGrids);
+  checkGrids();
+  </script>
+</body>
+</html>
